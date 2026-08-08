@@ -1,0 +1,11 @@
+@{
+    var top = ViewData["Top"] as string ?? "transparent";
+    var fill = ViewData["Fill"] as string ?? "#ffffff";
+    var flip = ViewData["Flip"] as bool? ?? false;
+    var rotation = flip ? "rotate(180deg)" : "none";
+}
+<div class="wave-divider" style="background:@top;">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" style="transform:@rotation;" aria-hidden="true">
+        <path d="M0,32 C220,90 420,0 700,40 C980,80 1220,10 1440,48 L1440,110 L0,110 Z" fill="@fill"></path>
+    </svg>
+</div>

@@ -1,0 +1,127 @@
+@model OctoCon.Web.Models.EventInfo
+@{
+    ViewData["Title"] = "Startseite";
+}
+
+<section class="hero-panel with-photo-bg">
+    <svg class="sparkle" style="top:14%;left:8%;width:24px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+    <svg class="sparkle" style="top:60%;left:5%;width:16px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+    <svg class="sparkle" style="top:20%;right:9%;width:20px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+    <svg class="sparkle" style="top:55%;right:6%;width:28px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+
+    <div class="hero-inner">
+        <img src="~/img/logo/logo-white.svg" alt="Octo'Con &ndash; The Space For Everyone" class="brand-logo-lg" />
+        <div class="date-sticker">
+            <span class="date-sticker-date">@Model.DateDisplay</span>
+            <span class="date-sticker-loc">@Model.Location &middot; @Model.TimeRange</span>
+        </div>
+        <img src="~/img/mascot/tako-aufgeregt.png" alt="Tako, das Octo&rsquo;Con-Maskottchen, winkt aufgeregt" class="hero-mascot mt-4" />
+    </div>
+</section>
+
+<div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+        @for (var i = 0; i < 2; i++)
+        {
+            @foreach (var topic in Model.Topics)
+            {
+                <span class="@(i == 0 ? "accent" : "")"><span class="ticker-star">&#10022;</span>@topic.Name</span>
+            }
+        }
+    </div>
+</div>
+
+<section class="stat-band">
+    <div class="stat-grid">
+        <div class="stat-item">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Themenwelten</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">8&nbsp;Std</div>
+            <div class="stat-label">non-stop Programm</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Stadthalle Rheine</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Safe Space</div>
+        </div>
+    </div>
+</section>
+
+<partial name="_Wave" view-data='@(new ViewDataDictionary(ViewData) { ["Top"] = "var(--navy-950)", ["Fill"] = "var(--blue-600)" })' />
+
+<section class="intro-panel">
+    <img src="~/img/deko/wolke-rosa.svg" class="blob-decor" style="top:6%;left:-4%;width:200px;animation-delay:.5s;" alt="" />
+    <img src="~/img/deko/wolke-gelb.svg" class="blob-decor" style="bottom:4%;right:-3%;width:220px;animation-delay:1.5s;" alt="" />
+
+    <div class="intro-grid reveal">
+        <div class="intro-mascot">
+            <img src="~/img/mascot/tako-zeigend.png" alt="Tako zeigt auf die Themengebiete der Octo&rsquo;Con" />
+        </div>
+        <div>
+            <h2>Was ist die Octo&rsquo;Con?</h2>
+            <p>Die Octo&rsquo;Con ist eine Veranstaltung für alle, die nerdige Themen lieben!</p>
+            <p>Ganz egal, ob Anime, Trading Card Games, Pen &amp; Paper, Cosplay oder anderes. Die Octo&rsquo;Con verbindet 8 spannende Themengebiete an einem Ort:</p>
+            <div class="topic-grid">
+                @foreach (var topic in Model.Topics)
+                {
+                    <div class="topic-card cloud-@topic.CloudColor">
+                        <span class="topic-dot"></span>
+                        <span>@topic.Name</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-white">
+    <div class="reveal">
+        <h2 class="text-center" style="color:var(--purple-600);">Lageplan</h2>
+        <p class="section-lead">So findest Du Dich in der Stadthalle Rheine zurecht &ndash; von der Cosplay Area bis zum TCG-Spielbereich.</p>
+        <div class="lageplan-wrap">
+            <img src="~/img/lageplan.png" alt="Lageplan der Octo'Con in der Stadthalle Rheine mit Cosplay Area, Gaming, TCG-Spielbereich, Kunst, Bühne und Food-Ständen" />
+        </div>
+    </div>
+</section>
+
+<section class="section-pink">
+    <div class="reveal">
+        <h2>Neugierig geworden?</h2>
+        <p class="section-lead">Hier ein paar Eindrücke aus dem letzten Jahr für einen kleinen Vorgeschmack und die extra Portion Vorfreude!</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-tile tone-1">Cosplay Village</div>
+            <div class="gallery-tile tone-2">Pen &amp; Paper Runden</div>
+            <div class="gallery-tile tone-3">Trading Card Games</div>
+            <div class="gallery-tile tone-4">Artist Alley</div>
+            <div class="gallery-tile tone-5">Bühnenprogramm</div>
+            <div class="gallery-tile tone-6">Gaming Area</div>
+        </div>
+
+        <p class="gallery-credit">Fotos von sanji.photography &amp; Minja 💜</p>
+    </div>
+</section>
+
+<section class="cta-block">
+    <svg class="sparkle" style="top:16%;left:10%;width:22px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+    <svg class="sparkle" style="top:22%;right:12%;width:18px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+    <svg class="sparkle" style="bottom:18%;left:20%;width:16px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+
+    <div class="reveal">
+        <h2>Folg&rsquo; uns auf Instagram!</h2>
+        <p>Verpasse keine News, Gäste-Ankündigungen und den Ticketstart &ndash; wir posten alles zuerst auf Instagram.</p>
+        <div class="cta-actions">
+            <a class="btn-octo btn-octo-white" href="@Model.InstagramUrl" target="_blank" rel="noopener">
+                @Model.InstagramHandle
+            </a>
+            <a class="btn-octo btn-octo-outline" asp-controller="Home" asp-action="Ticketshop">
+                Zum Ticketshop
+            </a>
+        </div>
+    </div>
+</section>

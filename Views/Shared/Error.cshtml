@@ -1,0 +1,25 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Fehler";
+}
+
+<section class="hero-panel">
+    <div class="hero-page-title">
+        <h1>Da ist etwas schiefgelaufen</h1>
+    </div>
+</section>
+
+<section class="section-white">
+    <div class="container-narrow text-center" style="max-width:600px;">
+        <p>Bei der Verarbeitung Deiner Anfrage ist ein Fehler aufgetreten. Bitte versuche es erneut oder kehre zur Startseite zurück.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p style="color:var(--ink-soft);font-size:0.9rem;">
+                <strong>Request-ID:</strong> <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <a class="btn-octo btn-octo-primary mt-3" asp-controller="Home" asp-action="Index">Zur Startseite</a>
+    </div>
+</section>

@@ -1,0 +1,52 @@
+@model OctoCon.Web.Models.TicketshopPageModel
+@{
+    ViewData["Title"] = "Ticketshop";
+    var evt = ViewData["Event"] as OctoCon.Web.Models.EventInfo;
+}
+
+<section class="hero-panel">
+    <div class="hero-page-title">
+        <img src="~/img/mascot/tako-tcg.png" alt="Tako hält Eintrittskarten" class="hero-mascot" />
+        <h1>Ticketshop</h1>
+        @if (evt is not null)
+        {
+            <p class="hero-date">@evt.DateDisplay &ndash; @evt.Location</p>
+        }
+    </div>
+</section>
+
+<section class="section-cream" style="padding-top: 0;">
+    <div class="status-banner @(Model.TicketsAvailable ? "available" : "unavailable")">
+        <span class="status-badge @(Model.TicketsAvailable ? "available" : "unavailable")">
+            @(Model.TicketsAvailable ? "Tickets verfügbar" : "Tickets nicht verfügbar")
+        </span>
+        <p class="mb-0">@Model.StatusMessage</p>
+
+        <div class="mt-4">
+            @if (Model.TicketsAvailable && !string.IsNullOrEmpty(Model.TicketProviderUrl))
+            {
+                <a class="btn-octo btn-octo-primary" href="@Model.TicketProviderUrl" target="_blank" rel="noopener">
+                    Zum Ticketshop
+                </a>
+            }
+            else
+            {
+                <button class="btn-octo btn-octo-disabled" disabled>Zum Ticketshop</button>
+            }
+        </div>
+        <p class="mt-3 mb-0" style="font-size:0.85rem;color:var(--ink-soft);">
+            Event ticketing powered by @Model.TicketProviderName
+        </p>
+    </div>
+
+    <div class="container-narrow mt-5 reveal" style="max-width:700px;">
+        <div class="card-octo hoverable">
+            <h3 style="color:var(--purple-700);">Gut zu wissen</h3>
+            <p>Sobald der Vorverkauf für die nächste Octo&rsquo;Con startet, findest Du hier den Link zu unserem offiziellen Ticketpartner. Am schnellsten erfährst Du von neuen Terminen über unseren Instagram-Kanal.</p>
+            <p class="mb-0">
+                Folg&rsquo; uns auf Instagram:
+                <a href="https://www.instagram.com/octocongermany/" target="_blank" rel="noopener">@@octocongermany</a>
+            </p>
+        </div>
+    </div>
+</section>

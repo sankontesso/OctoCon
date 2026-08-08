@@ -1,0 +1,47 @@
+@model OctoCon.Web.Models.ImpressumPageModel
+@{
+    ViewData["Title"] = "Impressum";
+}
+
+<section class="hero-panel">
+    <div class="hero-page-title">
+        <img src="~/img/mascot/tako-helferlein.png" alt="Tako hält ein Schild mit der Aufschrift Helferlein" class="hero-mascot" />
+        <h1>Impressum</h1>
+    </div>
+</section>
+
+<partial name="_Wave" view-data='@(new ViewDataDictionary(ViewData) { ["Top"] = "var(--blue-400)", ["Fill"] = "var(--white)" })' />
+
+<section class="section-white" style="padding-top:8px;">
+    <div class="impressum-grid mb-5 reveal">
+        <div class="card-octo impressum-block hoverable">
+            <h3>Veranstalter</h3>
+            <p>
+                @Model.Organizer.Name<br />
+                @Model.Organizer.Address<br />
+                <a href="mailto:@Model.Organizer.Email">@Model.Organizer.Email</a>
+            </p>
+        </div>
+
+        <div class="card-octo impressum-block hoverable">
+            <h3>Kooperationspartner</h3>
+            <p>
+                @Model.Partner.Name<br />
+                @Model.Partner.Address<br />
+                <a href="mailto:@Model.Partner.Email">@Model.Partner.Email</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="container-narrow reveal" style="max-width:700px;">
+        <div class="card-octo text-center">
+            <h3 style="color:var(--purple-700);">Designteam</h3>
+            <ul class="design-team-list justify-content-center">
+                @foreach (var member in Model.DesignTeam)
+                {
+                    <li>@member.FirstName &middot; @@@member.InstagramHandle</li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>

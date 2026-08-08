@@ -1,0 +1,94 @@
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Octo'Con</title>
+    <meta name="description" content="Octo'Con – die Convention für alle, die nerdige Themen lieben. Cosplay, Anime, Gaming, Pen &amp; Paper, Trading Card Games und mehr in der Stadthalle Rheine." />
+    <meta property="og:title" content="Octo'Con · The Space For Everyone" />
+    <meta property="og:description" content="Die Convention für alle, die nerdige Themen lieben – in der Stadthalle Rheine." />
+    <meta property="og:image" content="@Url.Content("~/img/banner.png")" />
+    <link rel="icon" type="image/png" href="~/img/logo/signet-navy.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container-narrow d-flex flex-wrap align-items-center justify-content-between w-100">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <img src="~/img/logo/logo-white.svg" alt="Octo'Con" class="brand-logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Navigation umschalten">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse flex-grow-0" id="mainNav">
+                    <ul class="navbar-nav gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link @(currentAction == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">Startseite</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentAction == "Ticketshop" ? "active" : "")" asp-controller="Home" asp-action="Ticketshop">Ticketshop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentAction == "Faq" ? "active" : "")" asp-controller="Home" asp-action="Faq">FAQ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentAction == "Impressum" ? "active" : "")" asp-controller="Home" asp-action="Impressum">Impressum</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <img src="~/img/logo/logo-white.svg" alt="Octo'Con" class="brand-logo" />
+                </div>
+                <p>Die Convention für alle, die nerdige Themen lieben – Cosplay, Anime, Gaming, Pen &amp; Paper, Trading Card Games und mehr an einem Ort.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Startseite</a></li>
+                    <li><a asp-controller="Home" asp-action="Ticketshop">Ticketshop</a></li>
+                    <li><a asp-controller="Home" asp-action="Faq">FAQ</a></li>
+                    <li><a asp-controller="Home" asp-action="Impressum">Impressum</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="mailto:octocon@wuerfelwaechter.de">octocon@wuerfelwaechter.de</a></li>
+                    <li><a href="https://www.instagram.com/octocongermany/" target="_blank" rel="noopener">@@octocongermany</a></li>
+                    <li>Postfach 50 07, 48419 Rheine</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; @DateTime.Now.Year Dice Guardians Ibrahim, Dani &amp; Kammering, Jonas GbR</span>
+            <a asp-controller="Home" asp-action="Impressum">Impressum</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
